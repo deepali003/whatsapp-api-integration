@@ -1,0 +1,21 @@
+meta {
+  name: Webhook Verification
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token={{verify_token}}&hub.challenge=1158201444
+  body: none
+  auth: none
+}
+
+params:query {
+  hub.mode: subscribe
+  hub.verify_token: {{verify_token}}
+  hub.challenge: 1158201444
+}
+
+headers {
+  Accept: text/plain
+}

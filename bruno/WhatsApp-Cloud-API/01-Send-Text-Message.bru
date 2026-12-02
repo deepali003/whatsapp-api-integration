@@ -1,0 +1,27 @@
+meta {
+  name: Send Text Message
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/whatsapp/send
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_token}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "to": "{{recipient_phone}}",
+    "message": "Hello from WhatsApp Cloud API via Laravel 12"
+  }
+}

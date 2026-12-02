@@ -1,0 +1,19 @@
+meta {
+  name: Get Message Details
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/api/whatsapp/messages/{{message_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_token}}
+}
+
+headers {
+  Accept: application/json
+}

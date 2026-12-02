@@ -1,0 +1,25 @@
+meta {
+  name: Get Message History
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/whatsapp/messages?per_page=15
+  body: none
+  auth: bearer
+}
+
+params:query {
+  per_page: 15
+  ~direction: outgoing
+  ~status: delivered
+}
+
+auth:bearer {
+  token: {{api_token}}
+}
+
+headers {
+  Accept: application/json
+}

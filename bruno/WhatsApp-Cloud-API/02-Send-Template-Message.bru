@@ -1,0 +1,28 @@
+meta {
+  name: Send Template Message
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/whatsapp/send-template
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_token}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "to": "{{recipient_phone}}",
+    "template_name": "hello_world",
+    "language": "en_US"
+  }
+}
